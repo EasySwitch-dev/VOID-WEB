@@ -3,113 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOID - Home</title>
+<title>Home</title>
 
-<link rel="stylesheet" href="style.css">
-
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- HEADER -->
+<div class="app">
 
-<header class="header">
+    <!-- HEADER -->
+    <header class="header">
+        <h1 class="logo">VIOLA</h1>
+    </header>
 
-  <div class="header-left">
-    <img id="userPic" src="https://via.placeholder.com/40">
-    <span id="username">VOID</span>
-  </div>
-
-  <div class="header-right">
-
-    <a href="create.html" class="icon-btn plus-btn">
-      +
-    </a>
-
-  </div>
-
-</header>
-
-
-<!-- FEED -->
-
-<div class="feed" id="feed">
+    <!-- FEED -->
+    <main class="feed" id="feed"></main>
 
 </div>
 
+<!-- TAB BAR -->
+<nav class="tabbar">
 
-<!-- TEMPLATE POST -->
+    <button class="tab active" onclick="goHome()">
 
-<div id="post-template" style="display:none;">
+        <!-- HOME ICON OUTLINE -->
+        <svg width="28" height="28" viewBox="0 0 24 24">
+            <path d="M3 11 L12 4 L21 11" 
+                  stroke="black" 
+                  stroke-width="2" 
+                  fill="none"/>
 
-  <div class="post">
+            <path d="M5 10 L12 5 L19 10" 
+                  stroke="#a855f7" 
+                  stroke-width="1.5" 
+                  fill="none"/>
 
-    <div class="post-header">
+            <rect x="6" y="11" width="12" height="9"
+                  stroke="#a855f7"
+                  stroke-width="2"
+                  fill="none"/>
+        </svg>
 
-      <img class="post-profile-pic">
+    </button>
 
-      <div class="post-info">
-
-        <span class="post-username"></span>
-
-        <span class="post-timer"></span>
-
-      </div>
-
-    </div>
-
-
-    <div class="life-bar">
-      <div class="life-fill"></div>
-    </div>
-
-
-    <h3 class="post-title"></h3>
-
-    <img class="post-image">
-
-    <p class="post-text"></p>
-
-
-    <div class="actions">
-
-      <button class="like-btn">
-        ❤️ <span class="like-count">0</span>
-      </button>
-
-      <button class="comment-btn">
-        💬 <span class="comment-count">0</span>
-      </button>
-
-    </div>
-
-
-    <div class="comments-container" style="display:none;">
-
-      <div class="comments-list"></div>
-
-      <input type="text" class="comment-input" placeholder="Scrivi un commento...">
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- MENU -->
-
-<nav class="bottom-nav">
-
-  <a href="home.html" class="active">Home</a>
-
-  <a href="search.html">Search</a>
-
-  <a href="profile.html">Profile</a>
+    <button class="tab" onclick="goCreate()">
+        ＋
+    </button>
 
 </nav>
 
-
-<script type="module" src="home.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>
