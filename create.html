@@ -3,28 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOID - Nuovo Post</title>
-<link rel="stylesheet" href="style.css">
+<title>Crea Post</title>
+
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="container">
+<div class="center-screen">
 
-  <h2>Nuovo Post</h2>
+    <div class="card">
 
-  <input type="text" id="postTitle" placeholder="Titolo">
+        <h2>Nuovo Post</h2>
 
-  <textarea id="postText" placeholder="Scrivi qualcosa..."></textarea>
+        <input type="text" id="title" placeholder="Titolo">
 
-  <input type="file" id="postImage">
+        <textarea id="content" placeholder="Contenuto"></textarea>
 
-  <button class="btn" onclick="publishPost()">Pubblica</button>
+        <input type="file" id="image">
 
-  <a href="home.html" class="back-btn">← Indietro</a>
+        <button onclick="publish()">Pubblica</button>
+
+    </div>
 
 </div>
 
-<script src="firebase.js"></script>
 <script src="create.js"></script>
 
 </body>
