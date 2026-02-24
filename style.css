@@ -1,179 +1,242 @@
-/* RESET */
+/* ===== GENERALE ===== */
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:sans-serif;
+body {
+  margin:0;
+  font-family:sans-serif;
+  background: linear-gradient(-45deg, #000000, #14051c, #1c0628, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color:#fff;
 }
 
-/* BACKGROUND VIOLA ANIMATO */
-
-body{
-
-background: linear-gradient(-45deg,
-#0a0a0a,
-#140a1f,
-#1f0a33,
-#0a0a0a);
-
-background-size:400% 400%;
-animation:bg 12s ease infinite;
-
-color:white;
-min-height:100vh;
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
 }
 
-@keyframes bg{
-
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
-
+.container {
+  max-width:400px;
+  margin:50px auto;
+  padding:20px;
 }
 
-/* APP LAYOUT */
+.center { text-align:center; }
 
-.app{
+h1,h2,h3 { margin-bottom:20px; }
 
-padding-bottom:80px;
-
+input, button, textarea, a {
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border-radius:50px;
+  border:none;
+  outline:none;
+  font-size:14px;
 }
 
-/* HEADER */
-
-.header{
-
-text-align:center;
-padding:20px;
-
+input, textarea {
+  background:#111;
+  color:#fff;
 }
 
-.logo{
-
-color:#a855f7;
-font-weight:bold;
-
+button, .btn {
+  background: linear-gradient(45deg,#50156C,#a530B1);
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+  text-align:center;
+  cursor:pointer;
 }
 
-/* FEED */
-
-.feed{
-
-padding:15px;
-
+button:hover, .btn:hover {
+  opacity:0.9;
 }
 
-/* POST */
-
-.post{
-
-background:#111;
-border:1px solid #a855f7;
-border-radius:16px;
-padding:15px;
-margin-bottom:15px;
-
+.back-btn {
+  background:#333;
+  text-align:center;
+  padding:10px;
+  border-radius:50px;
+  text-decoration:none;
+  color:#fff;
 }
 
-/* BUTTONS */
+/* ===== HEADER ===== */
 
-button{
-
-background:#a855f7;
-border:none;
-padding:10px;
-color:white;
-border-radius:10px;
-margin-top:10px;
-
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  border-bottom:1px solid #222;
+  background:#000;
 }
 
-/* CENTER SCREEN LOGIN / CREATE */
-
-.center-screen{
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-height:100vh;
-padding:20px;
-
+.profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-/* CARD */
-
-.card{
-
-background:#111;
-padding:25px;
-border-radius:20px;
-border:1px solid #a855f7;
-width:100%;
-max-width:400px;
-
-display:flex;
-flex-direction:column;
-gap:10px;
-
+.profile img {
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
 }
 
-/* INPUT */
-
-input, textarea{
-
-padding:10px;
-border-radius:10px;
-border:none;
-background:#1a1a1a;
-color:white;
-
+.icon-btn {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background: linear-gradient(45deg,#50156C,#a530B1);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
 }
 
-/* TAB BAR */
+/* ===== FEED ===== */
 
-.tabbar{
-
-position:fixed;
-bottom:0;
-width:100%;
-height:65px;
-
-background:black;
-
-display:flex;
-justify-content:space-around;
-align-items:center;
-
-border-top:1px solid #a855f7;
-
+.feed {
+  padding:20px;
+  padding-bottom:80px;
 }
 
-/* TAB BUTTON */
-
-.tab{
-
-background:none;
-border:none;
-color:white;
-font-size:24px;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
+.post {
+  background:#111;
+  padding:15px;
+  border-radius:20px;
+  margin-bottom:20px;
 }
 
-/* ACTIVE TAB */
-
-.tab.active{
-
-transform:scale(1.1);
-
+.post-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-  margin-top:5px;
+.post-header img {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+}
 
+.post-info {
+  display:flex;
+  flex-direction:column;
+}
 
+.timer {
+  font-size:12px;
+  color:#aaa;
+}
+
+.life-bar {
+  width:100%;
+  height:6px;
+  background:#222;
+  border-radius:10px;
+  margin:8px 0;
+  overflow:hidden;
+}
+
+.life-fill {
+  height:100%;
+  background: linear-gradient(45deg,#50156C,#a530B1);
+}
+
+.post img {
+  width:100%;
+  border-radius:15px;
+  margin-top:10px;
+}
+
+.actions {
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.actions button {
+  width:48%;
+}
+
+/* ===== BOTTOM NAV ===== */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#111;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 0;
+  border-top:1px solid #222;
+}
+
+.bottom-nav a {
+  color:#fff;
+  text-decoration:none;
+  font-size:20px;
+}
+
+/* ===== PROFILE PAGE ===== */
+
+.profile-header {
+  text-align:center;
+  position:relative;
+  margin-bottom:70px;
+}
+
+.banner {
+  height:160px;
+  background: linear-gradient(45deg,#50156C,#a530B1);
+}
+
+.profile-avatar {
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  border:4px solid #000;
+  position:absolute;
+  top:100px;
+  left:50%;
+  transform:translateX(-50%);
+  object-fit:cover;
+}
+
+.profile-header h2 {
+  margin-top:70px;
+}
+
+.bio {
+  color:#aaa;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.stats {
+  display:flex;
+  justify-content:center;
+  gap:40px;
+}
+
+.stats div {
+  text-align:center;
+}
+
+/* ===== SETTINGS ===== */
+
+.section {
+  margin-bottom:30px;
+}
+
+.logout {
+  background:#330000;
 }
