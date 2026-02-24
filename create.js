@@ -1,95 +1,41 @@
-// create.js
+function publish(){
 
-import { db, auth } from "./firebase.js";
+const title = document.getElementById("title").value
+const content = document.getElementById("content").value
+const file = document.getElementById("image").files[0]
 
-import {
-collection,
-addDoc,
-Timestamp
+if(!title) return alert("Titolo richiesto")
+
+const reader = new FileReader()
+
+reader.onload = function(){
+
+let posts = JSON.parse(localStorage.getItem("posts")) || []
+
+posts.unshift({
+
+title,
+content,
+image: reader.result || null,
+likes:0,
+date: Date.now()
+
+})
+
+localStorage.setItem("posts",JSON.stringify(posts))
+
+window.location="index.html"
+
 }
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-import {
-getStorage,
-ref,
-uploadBytes,
-getDownloadURL
+if(file)
+reader.readAsDataURL(file)
+else
+reader.onload()
+
 }
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
-
-
-const storage = getStorage();
-
-
-window.publishPost = async function(){
-
-  const title =
-  document.getElementById("postTitle").value;
-
-  const text =
-  document.getElementById("postText").value;
-
-  const file =
-  document.getElementById("postImage").files[0];
-
-
-  if(!auth.currentUser){
-
-    alert("Login richiesto");
-
-    return;
-
-  }
-
-
-  let imageUrl = "";
-
-
-  // upload immagine
-
-  if(file){
-
-    const storageRef =
-    ref(storage,
-    "posts/" + auth.currentUser.uid + "_" + Date.now());
-
-    await uploadBytes(storageRef, file);
-
-    imageUrl =
-    await getDownloadURL(storageRef);
-
-  }
-
-
-  const now = Date.now();
-
-  const expires =
-  now + (24 * 60 * 60 * 1000);
-
-
-  await addDoc(collection(db,"posts"),{
-
-    userId: auth.currentUser.uid,
-
-    title: title,
-
-    text: text,
-
-    imageUrl: imageUrl,
-
-    createdAt:
-    Timestamp.fromMillis(now),
-
-    expiresAt:
-    Timestamp.fromMillis(expires),
-
-    likeCount: 0,
-
-    commentCount: 0
-
-  });
-
 
   window.location.href = "home.html";
+
 
 }
