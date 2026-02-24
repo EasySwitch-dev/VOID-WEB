@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID - Home</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+  <div class="header-left">
+    <img id="userPic" src="https://via.placeholder.com/40">
+    <span id="username">VOID</span>
+  </div>
+
+  <div class="header-right">
+
+    <a href="create.html" class="icon-btn plus-btn">
+      +
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- FEED -->
+
+<div class="feed" id="feed">
+
+</div>
+
+
+<!-- TEMPLATE POST -->
+
+<div id="post-template" style="display:none;">
+
+  <div class="post">
+
+    <div class="post-header">
+
+      <img class="post-profile-pic">
+
+      <div class="post-info">
+
+        <span class="post-username"></span>
+
+        <span class="post-timer"></span>
+
+      </div>
+
+    </div>
+
+
+    <div class="life-bar">
+      <div class="life-fill"></div>
+    </div>
+
+
+    <h3 class="post-title"></h3>
+
+    <img class="post-image">
+
+    <p class="post-text"></p>
+
+
+    <div class="actions">
+
+      <button class="like-btn">
+        ❤️ <span class="like-count">0</span>
+      </button>
+
+      <button class="comment-btn">
+        💬 <span class="comment-count">0</span>
+      </button>
+
+    </div>
+
+
+    <div class="comments-container" style="display:none;">
+
+      <div class="comments-list"></div>
+
+      <input type="text" class="comment-input" placeholder="Scrivi un commento...">
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- MENU -->
+
+<nav class="bottom-nav">
+
+  <a href="home.html" class="active">Home</a>
+
+  <a href="search.html">Search</a>
+
+  <a href="profile.html">Profile</a>
+
+</nav>
+
+
+<script type="module" src="home.js"></script>
+
+</body>
+</html>
