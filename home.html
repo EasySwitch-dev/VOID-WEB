@@ -3,56 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home</title>
-
-<link rel="stylesheet" href="styles.css">
+<title>VOID - Home</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="app">
+<header>
+  <div class="profile">
+    <img src="https://via.placeholder.com/50">
+    <span>NomeUtente</span>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="settings.html" class="icon-btn">⚙️</a>
+    <div class="icon-btn">➕</div>
+  </div>
+</header>
 
-    <!-- HEADER -->
-    <header class="header">
-        <h1 class="logo">VIOLA</h1>
-    </header>
+<div class="feed">
 
-    <!-- FEED -->
-    <main class="feed" id="feed"></main>
+  <div class="post">
+    <div class="post-header">
+      <img src="https://via.placeholder.com/40">
+      <div class="post-info">
+        <span>Amico1</span>
+        <span class="timer">⏳ 18h 12m</span>
+      </div>
+    </div>
+
+    <div class="life-bar">
+      <div class="life-fill" style="width:75%"></div>
+    </div>
+
+    <img src="https://picsum.photos/300/200">
+    <p>VOID è vivo finché lo fate vivere.</p>
+
+    <div class="actions">
+      <button>❤️ 12</button>
+      <button>💬 3</button>
+    </div>
+  </div>
 
 </div>
 
-<!-- TAB BAR -->
-<nav class="tabbar">
-
-    <button class="tab active" onclick="goHome()">
-
-        <!-- HOME ICON OUTLINE -->
-        <svg width="28" height="28" viewBox="0 0 24 24">
-            <path d="M3 11 L12 4 L21 11" 
-                  stroke="black" 
-                  stroke-width="2" 
-                  fill="none"/>
-
-            <path d="M5 10 L12 5 L19 10" 
-                  stroke="#a855f7" 
-                  stroke-width="1.5" 
-                  fill="none"/>
-
-            <rect x="6" y="11" width="12" height="9"
-                  stroke="#a855f7"
-                  stroke-width="2"
-                  fill="none"/>
-        </svg>
-
-    </button>
-
-    <button class="tab" onclick="goCreate()">
-        ＋
-    </button>
-
+<nav class="bottom-nav">
+  <a href="home.html">🏠</a>
+  <a href="search.html">🔍</a>
+  <a href="profile.html">👤</a>
 </nav>
-
-<script src="app.js"></script>
 
 </body>
 </html>
